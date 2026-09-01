@@ -35,6 +35,7 @@ async function getSession(sessionId, projectId, channel = 'web') {
     .from('conversations')
     .select('*')
     .eq('session_id', sessionId)
+    .eq('project_id', projectId)
     .maybeSingle();
 
   if (error) throw error;

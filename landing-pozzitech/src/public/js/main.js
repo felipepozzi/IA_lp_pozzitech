@@ -189,7 +189,11 @@
       sessionId = sessionStorage.getItem('pt_chat_sid') || '';
     } catch (e) {}
     if (!sessionId) {
-      sessionId = 'w' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+      // UUID criptográfico (imprevisível) — evita adivinhação de sessão de
+      // terceiro. Fallback pro método antigo só em navegador sem crypto.randomUUID.
+      sessionId = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : 'w' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
       try { sessionStorage.setItem('pt_chat_sid', sessionId); } catch (e) {}
     }
 

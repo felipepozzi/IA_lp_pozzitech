@@ -12,6 +12,12 @@ const chatRoutes = require('./src/routes/chat');
 const app = express();
 const PORT = process.env.PORT || 2999;
 
+// ── Proxy reverso (nginx) ────────────────────────────────────
+// Sem isto, req.ip = IP do gateway docker/nginx (igual pra todos) e o
+// express-rate-limit vira um balde único global. Confiamos em 1 hop (nginx),
+// que sobrescreve X-Real-IP com $remote_addr — não é header do cliente.
+app.set('trust proxy', 1);
+
 // ── Segurança ────────────────────────────────────────────────
 app.use(helmet({
   contentSecurityPolicy: {
