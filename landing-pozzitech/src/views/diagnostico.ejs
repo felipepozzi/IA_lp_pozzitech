@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<%- include('partials/head') %>
+<body class="antialiased" style="background:#0A0A0A;">
+
+  <%- include('partials/header') %>
+
+  <main class="pt-28 pb-20">
+    <div class="max-w-3xl mx-auto px-6">
+
+      <p class="text-sm font-semibold uppercase tracking-widest text-accent-light mb-3">Diagnóstico gratuito</p>
+      <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">Sua empresa precisa de automação com IA?</h1>
+      <p class="text-white/70 leading-relaxed mb-10">
+        8 sinais de que sua operação está perdendo tempo e dinheiro com trabalho manual.
+        Conte quantos se aplicam a você — <strong class="text-white">3 ou mais</strong> significa que a automação
+        se paga em semanas, não em meses.
+      </p>
+
+      <ol class="space-y-3">
+        <li class="flex gap-4 items-start bg-white/5 border border-white/10 rounded-lg p-5">
+          <span class="text-accent-light font-bold font-mono mt-0.5">01</span>
+          <span class="text-white/70 text-sm leading-relaxed"><strong class="text-white block mb-1">Cliente espera horas por resposta no WhatsApp</strong> Quem pergunta às 21h e recebe resposta às 9h já comprou do concorrente. Velocidade de resposta é o maior fator de conversão de PME.</span>
+        </li>
+        <li class="flex gap-4 items-start bg-white/5 border border-white/10 rounded-lg p-5">
+          <span class="text-accent-light font-bold font-mono mt-0.5">02</span>
+          <span class="text-white/70 text-sm leading-relaxed"><strong class="text-white block mb-1">Você responde as mesmas perguntas todo dia</strong> Preço, horário, como funciona, formas de pagamento. Se as respostas estão na sua cabeça e não num sistema, você é o gargalo do próprio negócio.</span>
+        </li>
+        <li class="flex gap-4 items-start bg-white/5 border border-white/10 rounded-lg p-5">
+          <span class="text-accent-light font-bold font-mono mt-0.5">03</span>
+          <span class="text-white/70 text-sm leading-relaxed"><strong class="text-white block mb-1">Orçamento enviado, silêncio depois</strong> Sem follow-up automático, a maioria das propostas morre por esquecimento — do cliente e seu. Não é preço, é falta de acompanhamento.</span>
+        </li>
+        <li class="flex gap-4 items-start bg-white/5 border border-white/10 rounded-lg p-5">
+          <span class="text-accent-light font-bold font-mono mt-0.5">04</span>
+          <span class="text-white/70 text-sm leading-relaxed"><strong class="text-white block mb-1">Dados digitados duas vezes (ou três)</strong> Pedido chega no WhatsApp, vai pra planilha, depois pro sistema de cobrança. Cada redigitação é tempo perdido e erro esperando pra acontecer.</span>
+        </li>
+        <li class="flex gap-4 items-start bg-white/5 border border-white/10 rounded-lg p-5">
+          <span class="text-accent-light font-bold font-mono mt-0.5">05</span>
+          <span class="text-white/70 text-sm leading-relaxed"><strong class="text-white block mb-1">Cobrança e lembrete dependem de alguém lembrar</strong> Boleto vencido sem aviso, cliente que faltou no agendamento, mensalidade atrasada — tudo isso deveria sair sozinho, com tom humano.</span>
+        </li>
+        <li class="flex gap-4 items-start bg-white/5 border border-white/10 rounded-lg p-5">
+          <span class="text-accent-light font-bold font-mono mt-0.5">06</span>
+          <span class="text-white/70 text-sm leading-relaxed"><strong class="text-white block mb-1">Você não sabe de onde vêm seus clientes</strong> Instagram, indicação, Google? Sem registro de origem, você não sabe onde investir — e marketing vira aposta.</span>
+        </li>
+        <li class="flex gap-4 items-start bg-white/5 border border-white/10 rounded-lg p-5">
+          <span class="text-accent-light font-bold font-mono mt-0.5">07</span>
+          <span class="text-white/70 text-sm leading-relaxed"><strong class="text-white block mb-1">O negócio para quando você para</strong> Férias, doença ou um dia cheio: se o atendimento e a operação dependem 100% de você, o teto de crescimento é a sua agenda.</span>
+        </li>
+        <li class="flex gap-4 items-start bg-white/5 border border-white/10 rounded-lg p-5">
+          <span class="text-accent-light font-bold font-mono mt-0.5">08</span>
+          <span class="text-white/70 text-sm leading-relaxed"><strong class="text-white block mb-1">Relatório? Só quando sobra tempo (nunca sobra)</strong> Quanto vendeu no mês, quantos leads entraram, o que travou — se compilar isso dá trabalho, a decisão está sendo tomada no escuro.</span>
+        </li>
+      </ol>
+
+      <!-- CTA -->
+      <section class="mt-12 pt-10 border-t border-white/10 text-center">
+        <h2 class="text-2xl font-bold text-white mb-3">Marcou 3 ou mais? Vamos olhar sua operação juntos.</h2>
+        <p class="text-white/60 text-sm mb-6 max-w-xl mx-auto">
+          No diagnóstico gratuito, analisamos seus processos e devolvemos um plano concreto do que automatizar
+          primeiro — com estimativa de tempo e retorno. Sem compromisso e sem tecniquês.
+        </p>
+        <a href="https://wa.me/<%= whatsapp.number %>?text=<%= encodeURIComponent(whatsapp.message) %>"
+           target="_blank" rel="noopener"
+           class="inline-block bg-accent-light text-black font-semibold px-8 py-4 rounded-lg hover:opacity-90 transition">
+          Quero meu diagnóstico gratuito →
+        </a>
+        <p class="text-white/40 text-xs mt-4">Ou agende direto: <a href="<%= calendly.url %>" target="_blank" rel="noopener" class="text-accent-light underline hover:text-white">30 minutos no Calendly</a></p>
+      </section>
+
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/main.js?v=<%= locals.assetVersion %>" defer></script>
+</body>
+</html>

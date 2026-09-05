@@ -17,6 +17,7 @@ const PAGE_UPDATED = {
   '/privacidade': '2026-07-02',
   '/termos': '2026-07-02',
   '/checklist-ia-pme': '2026-09-05',
+  '/diagnostico': '2026-09-05',
 };
 
 const sharedLocals = {
@@ -117,11 +118,31 @@ const homeController = {
     });
   },
 
+  diagnostico(req, res) {
+    res.render('diagnostico', {
+      ...sharedLocals,
+      meta: {
+        ...sharedLocals.meta,
+        title: 'Diagnóstico gratuito — sua empresa precisa de automação com IA? | Pozzitech',
+        description: 'Autodiagnóstico rápido para PMEs: 8 sinais de que sua operação está perdendo tempo e dinheiro com trabalho manual — e o que automatizar primeiro com IA.',
+        url: `${BASE}/diagnostico`,
+        keywords: 'diagnóstico automação IA, minha empresa precisa de IA, automação para PME, diagnóstico gratuito automação, sinais para automatizar',
+      },
+      whatsapp: {
+        ...sharedLocals.whatsapp,
+        // Mantém o marcador de origem "Pozzitech" (ver comentário em sharedLocals)
+        message: 'Olá! Vim pelo diagnóstico da Pozzitech e quero analisar a automação da minha empresa.',
+      },
+      schemas: [organizationSchema],
+    });
+  },
+
   sitemap(req, res) {
     const pages = [
       { loc: `${BASE}/`, path: '/', priority: '1.0' },
       { loc: `${BASE}/geo`, path: '/geo', priority: '0.9' },
       { loc: `${BASE}/checklist-ia-pme`, path: '/checklist-ia-pme', priority: '0.6' },
+      { loc: `${BASE}/diagnostico`, path: '/diagnostico', priority: '0.6' },
       { loc: `${BASE}/privacidade`, path: '/privacidade', priority: '0.3' },
       { loc: `${BASE}/termos`, path: '/termos', priority: '0.3' },
     ];
