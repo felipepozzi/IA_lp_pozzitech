@@ -16,6 +16,7 @@ const PAGE_UPDATED = {
   '/geo': '2026-07-02',
   '/privacidade': '2026-07-02',
   '/termos': '2026-07-02',
+  '/checklist-ia-pme': '2026-09-05',
 };
 
 const sharedLocals = {
@@ -97,10 +98,30 @@ const homeController = {
     });
   },
 
+  checklistIaPme(req, res) {
+    res.render('checklist-ia-pme', {
+      ...sharedLocals,
+      meta: {
+        ...sharedLocals.meta,
+        title: 'Checklist de Automação com IA para PMEs | Pozzitech',
+        description: 'Checklist prático pra descobrir o que automatizar primeiro na sua empresa com IA: atendimento, processos internos, marketing e vendas. Material gratuito.',
+        url: `${BASE}/checklist-ia-pme`,
+        keywords: 'checklist automação IA, automação para PME, o que automatizar primeiro, IA para pequenas empresas, automação WhatsApp',
+      },
+      whatsapp: {
+        ...sharedLocals.whatsapp,
+        // Mantém o marcador de origem "Pozzitech" (ver comentário em sharedLocals)
+        message: 'Olá! Vim pelo checklist de automação da Pozzitech e quero meu diagnóstico gratuito.',
+      },
+      schemas: [organizationSchema],
+    });
+  },
+
   sitemap(req, res) {
     const pages = [
       { loc: `${BASE}/`, path: '/', priority: '1.0' },
       { loc: `${BASE}/geo`, path: '/geo', priority: '0.9' },
+      { loc: `${BASE}/checklist-ia-pme`, path: '/checklist-ia-pme', priority: '0.6' },
       { loc: `${BASE}/privacidade`, path: '/privacidade', priority: '0.3' },
       { loc: `${BASE}/termos`, path: '/termos', priority: '0.3' },
     ];

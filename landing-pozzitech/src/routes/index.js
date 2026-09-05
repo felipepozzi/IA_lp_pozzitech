@@ -6,6 +6,7 @@ router.get('/', homeController.index);
 router.get('/geo', homeController.geo);
 router.get('/privacidade', homeController.privacy);
 router.get('/termos', homeController.terms);
+router.get('/checklist-ia-pme', homeController.checklistIaPme);
 router.get('/sitemap.xml', homeController.sitemap);
 
 module.exports = router;
