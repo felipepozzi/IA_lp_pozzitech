@@ -21,6 +21,9 @@ COPY --from=builder /app/tailwind.config.js .
 ENV PORT=2999
 EXPOSE 2999
 
+# App é stateless (Supabase externo) — roda como node, não root
+USER node
+
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
   CMD wget -q -O /dev/null http://localhost:2999 || exit 1
 
