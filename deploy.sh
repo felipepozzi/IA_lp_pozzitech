@@ -26,6 +26,15 @@ echo "✅ Status dos containers:"
 docker compose ps
 
 echo "---"
+echo "⏳ Aguardando container ficar healthy (máx. 60s)..."
+for i in $(seq 1 30); do
+  status=$(docker inspect --format '{{.State.Health.Status}}' pozzitech_latest 2>/dev/null || echo "unknown")
+  [ "$status" = "healthy" ] && break
+  sleep 2
+done
+echo "   Status: ${status:-unknown}"
+
+echo "---"
 echo "📣 IndexNow (Bing) — notificando URLs do sitemap (best-effort)..."
 bash "$PROJECT_DIR/scripts/indexnow-ping.sh" || true
 
