@@ -5,6 +5,8 @@
 
 const { spawn } = require('child_process');
 const path = require('path');
+const { projects } = require('../src/content/projects');
+const { getAllPublicProjects, validationErrors } = require('../src/lib/projects');
 
 const PORT = process.env.SMOKE_PORT || 9998;
 const BASE = `http://localhost:${PORT}`;
@@ -14,6 +16,9 @@ const checks = [
   { path: '/privacidade', expect: 200 },
   { path: '/termos', expect: 200 },
   { path: '/sitemap.xml', expect: 200 },
+  { path: '/trabalhos', expect: 200 },
+  ...getAllPublicProjects().map((p) => ({ path: p.detailPath, expect: 200 })),
+  ...projects.filter((p) => !p.isPublic).map((p) => ({ path: `/trabalhos/${p.slug}`, expect: 404 })),
   { path: '/rota-que-nao-existe-xyz', expect: 404 },
   { path: '/api/chat/init?sessionId=smoketest-' + Date.now(), expect: 200 },
 ];
@@ -37,7 +42,7 @@ async function runChecks() {
   let failures = 0;
   for (const check of checks) {
     try {
-      const res = await fetch(BASE + check.path);
+      const res = await fetch(BASE + check.path, { redirect: 'manual' });
       const ok = res.status === check.expect;
       console.log(`${ok ? '✓' : '✗'} ${check.path} -> ${res.status} (esperado ${check.expect})`);
       if (!ok) failures++;
@@ -46,6 +51,42 @@ async function runChecks() {
       failures++;
     }
   }
+  return failures + (await checkTrabalhosPrivacy());
+}
+
+// Critério de aceite do PRD: anônimo não vaza nome/url; isPublic:false não aparece em lugar nenhum.
+async function checkTrabalhosPrivacy() {
+  let failures = 0;
+  if (validationErrors.length) {
+    console.log(`✗ projects.js com projeto(s) inválido(s): ${JSON.stringify(validationErrors)}`);
+    failures++;
+  }
+  const pages = ['/', '/trabalhos', '/sitemap.xml', ...getAllPublicProjects().map((p) => p.detailPath)];
+  const html = {};
+  for (const pg of pages) html[pg] = await (await fetch(BASE + pg)).text();
+
+  const forbidden = [];
+  for (const p of projects) {
+    if (p.clientDisplay === 'anonymous' || !p.isPublic) {
+      forbidden.push({ why: `nome de ${p.slug}`, text: p.title });
+      if (p.url) forbidden.push({ why: `url de ${p.slug}`, text: new URL(p.url).hostname });
+      if (p.demoUrl) forbidden.push({ why: `demoUrl de ${p.slug}`, text: new URL(p.demoUrl).hostname });
+    }
+    if (!p.isPublic) {
+      forbidden.push({ why: `slug oculto ${p.slug}`, text: `/trabalhos/${p.slug}` });
+      if (p.anonymousTitle) forbidden.push({ why: `título oculto ${p.slug}`, text: p.anonymousTitle });
+    }
+  }
+  for (const [pg, body] of Object.entries(html)) {
+    const lower = body.toLowerCase();
+    for (const f of forbidden) {
+      if (lower.includes(f.text.toLowerCase())) {
+        console.log(`✗ vazamento em ${pg}: ${f.why} ("${f.text}")`);
+        failures++;
+      }
+    }
+  }
+  if (!failures) console.log(`✓ trabalhos: nenhum vazamento de anônimo/oculto em ${pages.length} páginas`);
   return failures;
 }
 

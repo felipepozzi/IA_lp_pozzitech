@@ -1,0 +1,98 @@
+<%#
+  Card de um trabalho. Recebe `p` (saída de getPublicProject) e `waNumber`.
+  O card inteiro NÃO é clicável (só os botões), pra não aninhar links.
+%>
+<%
+  const statusClass = {
+    'no-ar': 'bg-emerald-50 text-emerald-800',
+    'demo': 'bg-blue-50 text-blue-800',
+    'em-construcao': 'bg-amber-50 text-amber-800',
+    'privado': 'bg-gray-100 text-gray-700',
+  }[p.status];
+  const extraStack = p.stack.length - 4;
+  const waHref = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(p.whatsappMessage);
+  const track = 'data-slug="' + p.slug + '" data-group="' + p.group + '" data-category="' + p.category + '"';
+%>
+<article class="trabalho-card h-full flex flex-col bg-white rounded-card shadow-card border border-gray-100 overflow-hidden transition-shadow duration-300 hover:shadow-card-hover"
+         data-trabalho data-category="<%= p.category %>">
+
+  <!-- 1. Imagem (ou placeholder de gradiente) -->
+  <div class="relative aspect-[16/10] overflow-hidden bg-gray-100">
+    <% if (p.desktopImage) { %>
+      <picture>
+        <% if (p.mobileImage) { %>
+        <source media="(max-width: 639px)" srcset="<%= p.mobileImage.src %>" type="image/webp" />
+        <% } %>
+        <img src="<%= p.desktopImage.src %>" alt="<%= p.desktopImage.alt %>"
+             width="1280" height="800" loading="lazy" decoding="async"
+             class="w-full h-full object-cover object-top" />
+      </picture>
+    <% } else { %>
+      <div class="w-full h-full flex items-center justify-center" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);" aria-hidden="true">
+        <span class="text-5xl drop-shadow"><%= p.categoryIcon %></span>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="flex flex-col flex-1 p-6">
+    <!-- 2. Selo + categoria -->
+    <div class="flex flex-wrap items-center gap-2 mb-3">
+      <span class="px-2.5 py-1 rounded-md text-xs font-semibold <%= statusClass %>"><%= p.statusLabel %></span>
+      <span class="text-xs font-semibold text-accent uppercase tracking-wider"><%= p.categoryLabel %></span>
+    </div>
+
+    <!-- 3. Título -->
+    <h3 class="text-lg font-bold text-primary mb-2"><%= p.title %></h3>
+
+    <!-- 4. Resumo -->
+    <p class="text-sm text-gray-600 leading-relaxed mb-4"><%= p.summary %></p>
+
+    <!-- 5. Destaques (3 primeiros) -->
+    <ul class="space-y-1.5 mb-4">
+      <% p.highlights.slice(0, 3).forEach((h) => { %>
+      <li class="flex items-start gap-2 text-sm text-gray-700">
+        <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        <span><%= h %></span>
+      </li>
+      <% }) %>
+    </ul>
+
+    <!-- 6. Stack (máx. 4 + "+N") -->
+    <ul class="flex flex-wrap gap-1.5 mb-6" aria-label="Tecnologias">
+      <% p.stack.slice(0, 4).forEach((s) => { %>
+      <li class="px-2 py-1 rounded-md text-xs font-medium text-gray-700 bg-gray-100"><%= s %></li>
+      <% }) %>
+      <% if (extraStack > 0) { %>
+      <li class="px-2 py-1 rounded-md text-xs font-medium text-gray-700 bg-gray-100" title="<%= p.stack.slice(4).join(', ') %>">+<%= extraStack %></li>
+      <% } %>
+    </ul>
+
+    <!-- 7. Botões (sempre na base) -->
+    <div class="mt-auto flex flex-col gap-2">
+      <% if (p.url || p.demoUrl) { %>
+      <div class="flex flex-wrap gap-2">
+        <% if (p.url) { %>
+        <a href="<%= p.url %>" target="_blank" rel="noopener noreferrer" data-trabalho-click="live" <%- track %>
+           class="inline-flex flex-1 justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold text-primary border border-gray-200 hover:border-accent hover:text-accent transition-colors">
+          Ver ao vivo<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+        <% } %>
+        <% if (p.demoUrl) { %>
+        <a href="<%= p.demoUrl %>" target="_blank" rel="noopener noreferrer" data-trabalho-click="demo" <%- track %>
+           class="inline-flex flex-1 justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold text-primary border border-gray-200 hover:border-accent hover:text-accent transition-colors">
+          Ver demo<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+        <% } %>
+      </div>
+      <% } %>
+      <a href="<%= waHref %>" target="_blank" rel="noopener noreferrer" data-trabalho-click="whatsapp" <%- track %>
+         class="btn-whatsapp justify-center text-sm px-4 py-2.5">
+        Quero algo parecido
+      </a>
+      <a href="<%= p.detailPath %>" data-trabalho-click="detalhes" <%- track %>
+         class="text-center text-sm font-semibold text-accent hover:text-accent-hover py-1 transition-colors">
+        Ver detalhes<span class="sr-only"> de <%= p.title %></span> →
+      </a>
+    </div>
+  </div>
+</article>

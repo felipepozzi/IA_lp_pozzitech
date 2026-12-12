@@ -152,6 +152,45 @@
     }
   });
 
+  /* --- Trabalhos: filtro por categoria (só no cliente, sem mudar a URL) --- */
+  document.querySelectorAll('[data-trabalhos-root]').forEach(function (root) {
+    var chips = root.querySelectorAll('[data-trabalhos-filter]');
+    var cards = root.querySelectorAll('[data-trabalho]');
+    var blocks = root.querySelectorAll('[data-trabalhos-block]');
+    var empty = root.querySelector('[data-trabalhos-empty]');
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var filter = chip.getAttribute('data-trabalhos-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        cards.forEach(function (card) {
+          var show = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.classList.toggle('hidden', !show);
+        });
+        var anyVisible = false;
+        blocks.forEach(function (block) {
+          var visible = block.querySelector('[data-trabalho]:not(.hidden)');
+          block.classList.toggle('hidden', !visible);
+          if (visible) anyVisible = true;
+        });
+        if (empty) empty.classList.toggle('hidden', anyVisible);
+      });
+    });
+  });
+
+  /* --- Trabalhos: evento GA4 trabalho_click (gtag só existe após consentimento) --- */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-trabalho-click]');
+    if (!el || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'trabalho_click', {
+      slug: el.getAttribute('data-slug'),
+      target: el.getAttribute('data-trabalho-click'),
+      group: el.getAttribute('data-group'),
+      category: el.getAttribute('data-category'),
+      transport_type: 'beacon',
+    });
+  });
+
   /* --- Floating WhatsApp button hide on very small screens when keyboard open --- */
   const waBtn = document.getElementById('whatsapp-float');
   if (waBtn) {

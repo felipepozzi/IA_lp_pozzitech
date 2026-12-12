@@ -1,0 +1,34 @@
+<%#
+  Grade de trabalhos: chips de filtro por categoria + blocos por grupo.
+  Recebe `grid` ({ blocks, categories } de buildGrid) e `waNumber`.
+  Filtro é só no cliente (main.js → [data-trabalhos-root]), sem mudar a URL.
+%>
+<div data-trabalhos-root>
+  <% if (grid.categories.length > 1) { %>
+  <div class="flex flex-wrap justify-center gap-2 mb-12" role="group" aria-label="Filtrar trabalhos por categoria">
+    <button type="button" data-trabalhos-filter="all" aria-pressed="true"
+            class="trabalhos-chip px-4 py-2 rounded-full text-sm font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+      Todos
+    </button>
+    <% grid.categories.forEach((c) => { %>
+    <button type="button" data-trabalhos-filter="<%= c.key %>" aria-pressed="false"
+            class="trabalhos-chip px-4 py-2 rounded-full text-sm font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+      <%= c.label %>
+    </button>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <% grid.blocks.forEach((block) => { %>
+  <div class="mb-14 last:mb-0" data-trabalhos-block>
+    <h3 class="text-xl font-bold text-primary mb-6"><%= block.label %></h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+      <% block.items.forEach((p) => { %>
+        <%- include('trabalho-card', { p, waNumber }) %>
+      <% }) %>
+    </div>
+  </div>
+  <% }) %>
+
+  <p class="hidden text-center text-gray-500 py-10" data-trabalhos-empty role="status">Nenhum trabalho nesta categoria ainda.</p>
+</div>

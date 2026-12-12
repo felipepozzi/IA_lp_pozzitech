@@ -7,17 +7,26 @@ const {
   faqSchema,
 } = require('../lib/seo');
 const { faqCategoria, faqLgpdSeguranca, faqOperacional, faqGeo } = require('../lib/faq-data');
+const {
+  getFeaturedProjects,
+  getAllPublicProjects,
+  getPublicProjectBySlug,
+  buildGrid,
+  projectSchema,
+} = require('../lib/projects');
 
 // lastmod real por rota do sitemap. NÃO usar uma data global: lastmod inflado
 // em todas as URLs faz o crawler perder confiança no sinal. Atualizar MANUALMENTE
 // só a data da rota cujo conteúdo mudou (ex.: mexeu no /geo → bumpa '/geo').
 const PAGE_UPDATED = {
-  '/': '2026-07-02',
+  '/': '2026-12-11',
   '/geo': '2026-07-02',
   '/privacidade': '2026-07-02',
   '/termos': '2026-07-02',
   '/checklist-ia-pme': '2026-09-05',
   '/diagnostico': '2026-09-05',
+  // Vale pra /trabalhos e todas as /trabalhos/{slug}: bumpar ao editar src/content/projects.js
+  '/trabalhos': '2026-12-11',
 };
 
 const sharedLocals = {
@@ -48,6 +57,10 @@ const homeController = {
     res.render('index', {
       ...sharedLocals,
       testimonials: [],
+      trabalhos: {
+        grid: buildGrid(getFeaturedProjects()),
+        hasMore: getAllPublicProjects().length > getFeaturedProjects().length,
+      },
       faqs: homeFaqs,
       schemas: [organizationSchema, serviceSchema, faqSchema(homeFaqs)],
     });
@@ -137,12 +150,55 @@ const homeController = {
     });
   },
 
+  trabalhos(req, res) {
+    res.render('trabalhos', {
+      ...sharedLocals,
+      meta: {
+        ...sharedLocals.meta,
+        title: 'Trabalhos | Pozzitech',
+        description: 'Produtos próprios e projetos para PMEs brasileiras construídos pela Pozzitech: plataformas com IA, ferramentas, automação e sistemas sob medida.',
+        url: `${BASE}/trabalhos`,
+      },
+      grid: buildGrid(getAllPublicProjects()),
+      schemas: [organizationSchema],
+    });
+  },
+
+  trabalho(req, res, next) {
+    // isPublic: false e slugs desconhecidos caem no 404 padrão
+    const p = getPublicProjectBySlug(req.params.slug);
+    if (!p) return next();
+    res.render('trabalho', {
+      ...sharedLocals,
+      p,
+      meta: {
+        ...sharedLocals.meta,
+        title: `${p.title} — Trabalhos | Pozzitech`,
+        description: p.summary,
+        url: `${BASE}${p.detailPath}`,
+        ...(p.desktopImage
+          ? { image: `${BASE}${p.desktopImage.src}`, imageWidth: 1280, imageHeight: 800 }
+          : {}),
+      },
+      // Header, botão flutuante e CTA final já levam o contexto do projeto (com o marcador "Pozzitech")
+      whatsapp: { ...sharedLocals.whatsapp, message: p.whatsappMessage },
+      schemas: [organizationSchema, projectSchema(p)],
+    });
+  },
+
   sitemap(req, res) {
     const pages = [
       { loc: `${BASE}/`, path: '/', priority: '1.0' },
       { loc: `${BASE}/geo`, path: '/geo', priority: '0.9' },
       { loc: `${BASE}/checklist-ia-pme`, path: '/checklist-ia-pme', priority: '0.6' },
       { loc: `${BASE}/diagnostico`, path: '/diagnostico', priority: '0.6' },
+      { loc: `${BASE}/trabalhos`, path: '/trabalhos', priority: '0.7' },
+      // Só isPublic (getAllPublicProjects já filtra); slugs de anônimos são neutros
+      ...getAllPublicProjects().map((p) => ({
+        loc: `${BASE}${p.detailPath}`,
+        path: '/trabalhos',
+        priority: '0.5',
+      })),
       { loc: `${BASE}/privacidade`, path: '/privacidade', priority: '0.3' },
       { loc: `${BASE}/termos`, path: '/termos', priority: '0.3' },
     ];

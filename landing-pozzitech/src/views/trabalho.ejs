@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<%- include('partials/head') %>
+<body class="bg-surface antialiased">
+
+  <%- include('partials/header') %>
+
+  <%
+    const statusClass = {
+      'no-ar': 'bg-emerald-400/15 text-emerald-300',
+      'demo': 'bg-blue-400/15 text-blue-300',
+      'em-construcao': 'bg-amber-400/15 text-amber-300',
+      'privado': 'bg-white/10 text-white/80',
+    }[p.status];
+    const track = 'data-slug="' + p.slug + '" data-group="' + p.group + '" data-category="' + p.category + '"';
+  %>
+
+  <main>
+    <!-- Hero -->
+    <section class="pt-32 pb-16 lg:pt-40 lg:pb-20" style="background:#0A0A0A;">
+      <div class="max-w-container mx-auto px-6">
+        <nav aria-label="Trilha" class="text-sm text-white/50 mb-6">
+          <a href="/" class="hover:text-white transition-colors">Início</a>
+          <span aria-hidden="true" class="mx-2">/</span>
+          <a href="/trabalhos" class="hover:text-white transition-colors">Trabalhos</a>
+          <span aria-hidden="true" class="mx-2">/</span>
+          <span class="text-white/80" aria-current="page"><%= p.title %></span>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="px-3 py-1 rounded-md text-xs font-semibold <%= statusClass %>"><%= p.statusLabel %></span>
+          <span class="text-xs font-semibold text-accent-light uppercase tracking-wider"><%= p.categoryLabel %> · <%= p.groupLabel %></span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight mb-5 max-w-3xl"><%= p.title %></h1>
+        <p class="text-lg text-white/60 leading-relaxed max-w-2xl mb-8"><%= p.summary %></p>
+
+        <div class="flex flex-wrap gap-3">
+          <% if (p.url) { %>
+          <a href="<%= p.url %>" target="_blank" rel="noopener noreferrer" data-trabalho-click="live" <%- track %> class="btn-secondary text-sm px-5 py-3">
+            Ver ao vivo<span class="sr-only"> (abre em nova aba)</span>
+          </a>
+          <% } %>
+          <% if (p.demoUrl) { %>
+          <a href="<%= p.demoUrl %>" target="_blank" rel="noopener noreferrer" data-trabalho-click="demo" <%- track %> class="btn-secondary text-sm px-5 py-3">
+            Ver demo<span class="sr-only"> (abre em nova aba)</span>
+          </a>
+          <% } %>
+          <a href="https://wa.me/<%= whatsapp.number %>?text=<%= encodeURIComponent(p.whatsappMessage) %>"
+             target="_blank" rel="noopener noreferrer" data-trabalho-click="whatsapp" <%- track %>
+             class="btn-whatsapp text-sm px-5 py-3">
+            Quero algo parecido
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conteúdo -->
+    <section class="py-16 lg:py-24 bg-white">
+      <div class="max-w-container mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+        <div class="lg:col-span-2">
+          <h2 class="text-2xl font-bold text-primary mb-6">O que foi construído</h2>
+          <ul class="space-y-3 mb-12">
+            <% p.highlights.forEach((h) => { %>
+            <li class="flex items-start gap-3 text-gray-700 leading-relaxed">
+              <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              <span><%= h %></span>
+            </li>
+            <% }) %>
+          </ul>
+
+          <% if (p.media.length) { %>
+          <h2 class="text-2xl font-bold text-primary mb-6">Telas</h2>
+          <div class="flex flex-wrap items-start gap-6">
+            <% p.media.forEach((m) => { %>
+            <figure class="<%= m.kind === 'mobile' ? 'w-full max-w-[240px]' : 'w-full max-w-[640px]' %>">
+              <img src="<%= m.src %>" alt="<%= m.alt %>" loading="lazy" decoding="async"
+                   width="<%= m.kind === 'mobile' ? 390 : 1280 %>" height="<%= m.kind === 'mobile' ? 844 : 800 %>"
+                   class="w-full h-auto rounded-card border border-gray-100 shadow-card" />
+            </figure>
+            <% }) %>
+          </div>
+          <% } else { %>
+          <div class="w-full max-w-[640px] aspect-[16/10] rounded-card flex items-center justify-center" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);" aria-hidden="true">
+            <span class="text-6xl drop-shadow"><%= p.categoryIcon %></span>
+          </div>
+          <% if (p.anonymous) { %>
+          <p class="text-sm text-gray-500 mt-4">Projeto de cliente apresentado sem nome e sem telas, por confidencialidade.</p>
+          <% } %>
+          <% } %>
+        </div>
+
+        <aside>
+          <div class="rounded-card border border-gray-100 shadow-card p-6 lg:sticky lg:top-28">
+            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Stack</h2>
+            <ul class="flex flex-wrap gap-2 mb-8" aria-label="Tecnologias">
+              <% p.stack.forEach((s) => { %>
+              <li class="px-2.5 py-1 rounded-md text-sm font-medium text-gray-700 bg-gray-100"><%= s %></li>
+              <% }) %>
+            </ul>
+            <p class="text-sm text-gray-600 leading-relaxed mb-4">Quer algo parecido no seu negócio?</p>
+            <a href="https://wa.me/<%= whatsapp.number %>?text=<%= encodeURIComponent(p.whatsappMessage) %>"
+               target="_blank" rel="noopener noreferrer" data-trabalho-click="whatsapp" <%- track %>
+               class="btn-whatsapp w-full justify-center text-sm px-4 py-3">
+              Conversar no WhatsApp
+            </a>
+            <a href="/trabalhos" class="block text-center text-sm font-semibold text-accent hover:text-accent-hover mt-4 transition-colors">← Ver todos os trabalhos</a>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <%- include('partials/cta-final') %>
+  </main>
+
+  <%- include('partials/footer') %>
+  <%- include('partials/whatsapp-button') %>
+  <%- include('partials/cookie-consent') %>
+
+  <script src="/js/main.js?v=<%= locals.assetVersion %>" defer></script>
+</body>
+</html>

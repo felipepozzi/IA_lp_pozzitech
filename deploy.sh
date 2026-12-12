@@ -17,6 +17,9 @@ cd "$PROJECT_DIR"
 echo "📥 Atualizando código (git pull)..."
 git pull origin main
 
+echo "🔗 Verificando links dos Trabalhos (só avisa, não bloqueia)..."
+node "$PROJECT_DIR/landing-pozzitech/scripts/check-links.js" || true
+
 echo "🐳 Reiniciando containers..."
 docker compose down
 docker compose up -d --build

@@ -1,0 +1,25 @@
+<section id="trabalhos" class="py-24 lg:py-32 bg-white">
+  <div class="max-w-container mx-auto px-6">
+
+    <div class="max-w-3xl mx-auto text-center mb-12">
+      <div class="section-tag">Trabalhos</div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-primary leading-tight tracking-tight mb-6">
+        O que já construí
+      </h2>
+      <p class="text-lg text-gray-500 leading-relaxed">
+        Produtos próprios e projetos para PMEs brasileiras.
+      </p>
+    </div>
+
+    <%- include('trabalhos-grid', { grid: trabalhos.grid, waNumber: whatsapp.number }) %>
+
+    <% if (trabalhos.hasMore) { %>
+    <div class="text-center mt-12">
+      <a href="/trabalhos" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-primary border border-gray-200 hover:border-accent hover:text-accent transition-colors">
+        Ver todos os trabalhos →
+      </a>
+    </div>
+    <% } %>
+
+  </div>
+</section>

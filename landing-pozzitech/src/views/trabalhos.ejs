@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<%- include('partials/head') %>
+<body class="bg-surface antialiased">
+
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="pt-32 pb-16 lg:pt-40 lg:pb-20" style="background:#0A0A0A;">
+      <div class="max-w-container mx-auto px-6">
+        <nav aria-label="Trilha" class="text-sm text-white/50 mb-6">
+          <a href="/" class="hover:text-white transition-colors">Início</a>
+          <span aria-hidden="true" class="mx-2">/</span>
+          <span class="text-white/80" aria-current="page">Trabalhos</span>
+        </nav>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight mb-4">O que já construí</h1>
+        <p class="text-lg text-white/60 leading-relaxed max-w-2xl">
+          Produtos próprios e projetos para PMEs brasileiras. Projetos de clientes aparecem sem nome quando não há autorização para divulgar.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-24 bg-white">
+      <div class="max-w-container mx-auto px-6">
+        <%- include('partials/trabalhos-grid', { grid, waNumber: whatsapp.number }) %>
+      </div>
+    </section>
+
+    <%- include('partials/cta-final') %>
+  </main>
+
+  <%- include('partials/footer') %>
+  <%- include('partials/whatsapp-button') %>
+  <%- include('partials/cookie-consent') %>
+
+  <script src="/js/main.js?v=<%= locals.assetVersion %>" defer></script>
+</body>
+</html>
