@@ -113,8 +113,8 @@ const projects = [
     slug: 'ecommerce-cafe-especial',
     group: 'cliente',
     category: 'marca-conteudo',
-    status: 'privado',
-    clientDisplay: 'anonymous', // TODO: virar "named" só com autorização escrita do cliente (PRD §7)
+    status: 'no-ar',
+    clientDisplay: 'named', // autorizado pelo cliente (confirmado pelo Felipe em 12/12/2026)
     title: 'Universo do Cinza',
     anonymousTitle: 'Loja de café especial com quadrinhos',
     summary:
@@ -124,7 +124,8 @@ const projects = [
       'Formulário para clientes enviarem histórias',
       'Foco em venda para todo o Brasil',
     ],
-    stack: ['Landing page'], // TODO: confirmar stack real do projeto (PRD §7, item 2)
+    stack: ['Next.js 16', 'Tailwind', 'Supabase', 'Resend', 'Cloudflare Turnstile', 'Docker'],
+    url: 'https://universodocinza.com.br/',
     featured: true,
     order: 4,
     isPublic: true,

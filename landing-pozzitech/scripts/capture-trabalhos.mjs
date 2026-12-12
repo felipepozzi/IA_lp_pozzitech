@@ -64,7 +64,10 @@ async function main() {
         const context = await browser.newContext({ viewport: { width, height }, ...ctxOpts, locale: 'pt-BR' });
         const page = await context.newPage();
         try {
-          await page.goto(p.url, { waitUntil: 'networkidle', timeout: 45000 });
+          await page.goto(p.url, { waitUntil: 'load', timeout: 45000 });
+          // Sites com conexão sempre aberta (analytics, captcha) nunca ficam "idle":
+          // espera a rede acalmar por no máx. 8s e segue.
+          await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
           await page.waitForTimeout(1500); // animações de entrada
           // Esconde banner de cookies e botões flutuantes (WhatsApp, chat): todo
           // elemento fixed/sticky que não está no topo. O header fica.
